@@ -29,7 +29,7 @@ Only 1 runtime dependency: `aiohttp`
 
 ### Design Decisions
 
-- No pydantic — uses stdlib `dataclasses` and `typing` only
+- No pydantic — uses stdlib `dataclasses` and `typing` only; runtime dependencies stay aiohttp and the standard library ([ADR 0001](docs/adr/0001-runtime-depends-on-aiohttp-only.md))
 - No `mcp` SDK dependency — implements the wire protocol directly
 - Transport layer is stateless (functions, not a class) — session state lives in `MCPClient`
 - SSE parsing uses `response.content` line-by-line iteration (no buffering the full response)
@@ -39,7 +39,7 @@ Only 1 runtime dependency: `aiohttp`
 - Tests are located in the `tests/` directory
 - Uses pytest-asyncio with `asyncio_mode = "auto"` (configured in pyproject.toml)
 - Coverage reporting configured for branch coverage
-- Integration tests use `aiohttp-mcp` (dev dependency) to spin up a real MCP server
+- Integration tests use `aiohttp-mcp` (dev dependency, pinned to 1.0.0rc3: later releases remove the `stateless` argument the tests pass) to spin up a real MCP server
 - Run individual test files: `uv run pytest tests/test_<module>.py`
 
 ## Documentation Policy
