@@ -1,6 +1,7 @@
 # aiohttp-mcp-client
 
 [![CI](https://github.com/kulapard/aiohttp-mcp-client/actions/workflows/ci.yml/badge.svg)](https://github.com/kulapard/aiohttp-mcp-client/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/kulapard/aiohttp-mcp-client/graph/badge.svg)](https://codecov.io/gh/kulapard/aiohttp-mcp-client)
 [![PyPI](https://img.shields.io/pypi/v/aiohttp-mcp-client.svg)](https://pypi.org/project/aiohttp-mcp-client/)
 [![Python](https://img.shields.io/pypi/pyversions/aiohttp-mcp-client.svg)](https://pypi.org/project/aiohttp-mcp-client/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
