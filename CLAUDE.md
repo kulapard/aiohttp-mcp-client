@@ -29,7 +29,7 @@ Only 1 runtime dependency: `aiohttp`
 
 ### Design Decisions
 
-- No pydantic — uses stdlib `dataclasses` and `typing` only; runtime dependencies stay aiohttp and the standard library ([ADR 0001](docs/adr/0001-runtime-depends-on-aiohttp-only.md))
+- No pydantic — uses stdlib `dataclasses` and `typing` only; runtime dependencies stay aiohttp and the standard library
 - No `mcp` SDK dependency — implements the wire protocol directly
 - Transport layer is stateless (functions, not a class) — session state lives in `MCPClient`
 - SSE parsing uses `response.content` line-by-line iteration (no buffering the full response)
