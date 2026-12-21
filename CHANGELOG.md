@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Python 3.15 support: tested in CI and listed in the package classifiers.
+
 ### Changed
 
 - Pin the dev dependency `aiohttp-mcp` to 1.0.0rc3: later releases remove the `stateless` argument the test server uses.
