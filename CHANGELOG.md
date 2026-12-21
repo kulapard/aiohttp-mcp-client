@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Restructure the README: features, quick start, usage guides and an API reference that cover pagination, explicit `open()`/`close()`, `server_info`, the background GET SSE stream, cancellation, error handling, result types and exceptions. Every Python snippet runs against `examples/server.py`.
+
+### Fixed
+
+- README links are absolute, so they work on the PyPI project page too (the license link was broken there).
+
 ## [0.0.4] - 2026-12-21
 
 ### Added
