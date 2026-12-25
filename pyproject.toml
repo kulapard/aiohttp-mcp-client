@@ -62,7 +62,7 @@ include = [
 dev = [
     # The test server uses build_mcp_app(stateless=True), which aiohttp-mcp
     # removes after 1.0.0rc3 (kulapard/aiohttp-mcp#196).
-    "aiohttp-mcp==1.0.0rc3",
+    "aiohttp-mcp==1.0.0rc5",
     "mypy>=1.15.0",
     "pytest>=8.3.5",
     "pytest-aiohttp>=1.1.0",
