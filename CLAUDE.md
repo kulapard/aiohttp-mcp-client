@@ -52,6 +52,10 @@ When making meaningful code changes (new features, API changes, bug fixes, depen
 
 Do not defer documentation to a follow-up task. Code and docs ship together.
 
+## Sandcastle
+
+Agents that work on the open issues labelled `Sandcastle` and `ready-for-agent`, and open a pull request for each. The maintainer runs them from another, private repository. An issue with an open design decision goes back to `needs-triage` ([what a decided design has](https://github.com/kulapard/aiohttp-mcp/blob/master/docs/agents/decided-design.md)). `.sandcastle/` has what these agents read here: `checks.md`, the commands before a commit and the verifier's test command, and `CODING_STANDARDS.md`. Keep both in step with this file.
+
 ## Agent skills
 
 ### Issue tracker
