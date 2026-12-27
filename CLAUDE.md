@@ -39,7 +39,7 @@ Only 1 runtime dependency: `aiohttp`
 - Tests are located in the `tests/` directory
 - Uses pytest-asyncio with `asyncio_mode = "auto"` (configured in pyproject.toml)
 - Coverage reporting configured for branch coverage
-- Integration tests use `aiohttp-mcp` (dev dependency, pinned to 1.0.0rc3: later releases remove the `stateless` argument the tests pass) to spin up a real MCP server
+- Integration tests use `aiohttp-mcp` (dev dependency, pinned to 1.0.0rc6) to spin up a real MCP server
 - Run individual test files: `uv run pytest tests/test_<module>.py`
 
 ## Documentation Policy

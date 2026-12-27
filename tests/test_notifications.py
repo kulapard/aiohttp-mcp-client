@@ -1,5 +1,6 @@
 """Tests for notification callbacks — unit and integration."""
 
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 import pytest
@@ -135,7 +136,7 @@ def _create_test_app_with_notifications() -> web.Application:
             await ctx.info(f"Step {i + 1}/{steps}")
         return f"Completed {steps} steps"
 
-    return build_mcp_app(mcp, path="/mcp", stateless=True)
+    return build_mcp_app(mcp, path="/mcp")
 
 
 @pytest.fixture
@@ -150,6 +151,45 @@ async def notify_server() -> Any:
 
 
 class TestNotificationCallbacksIntegration:
+    @pytest.mark.parametrize("scope", ["client", "call", "none"])
+    async def test_progress_token_in_request(self, scope: str) -> None:
+        requests: list[dict[str, Any]] = []
+        updates: list[Progress] = []
+
+        @web.middleware
+        async def capture(
+            request: web.Request, handler: Callable[[web.Request], Awaitable[web.StreamResponse]]
+        ) -> web.StreamResponse:
+            if request.method == "POST":
+                body = await request.json()
+                if body["method"] == "tools/call":
+                    requests.append(body)
+            return await handler(request)
+
+        async def on_progress(msg: Progress) -> None:
+            updates.append(msg)
+
+        app = _create_test_app_with_notifications()
+        app.middlewares.append(capture)
+        async with TestServer(app) as server:
+            async with MCPClient(
+                str(server.make_url("/mcp")), on_progress=on_progress if scope == "client" else None
+            ) as client:
+                for _ in range(2):
+                    await client.call_tool(
+                        "slow_task", {"steps": 1}, on_progress=on_progress if scope == "call" else None
+                    )
+
+        assert len(requests) == 2
+        assert requests[0]["id"] != requests[1]["id"]
+        for body in requests:
+            meta = body["params"].get("_meta", {})
+            if scope == "none":
+                assert "progressToken" not in meta
+            else:
+                assert meta["progressToken"] == body["id"]
+        assert len(updates) == (0 if scope == "none" else 2)
+
     async def test_client_level_log_callback(self, notify_server: str) -> None:
         logs: list[LogMessage] = []
 
