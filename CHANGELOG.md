@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Request progress updates when a client or call sets `on_progress`, so servers that require a progress token send notifications.
+
 - README links are absolute, so they work on the PyPI project page too (the license link was broken there).
 
 ## [0.0.4] - 2026-12-21

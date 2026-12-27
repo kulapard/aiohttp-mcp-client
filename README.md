@@ -110,7 +110,7 @@ asyncio.run(main())
 - Notifications during a request arrive only when the server answers it with an SSE stream. A JSON response carries none.
 - Only `notifications/message` (as `LogMessage`) and `notifications/progress` (as `Progress`) reach callbacks. Other notifications are dropped.
 - Notifications on the background GET stream (see *Server-initiated notifications* below) go to the client-level callbacks.
-- The client does not attach a `progressToken` to requests. A server that reports progress only for requests that carry one sends no progress updates.
+- With a client-level or per-call `on_progress` callback, the client sends the request ID as `params._meta.progressToken`. Without a progress callback, it omits the token.
 
 ### Pagination
 

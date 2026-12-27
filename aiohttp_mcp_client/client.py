@@ -387,6 +387,9 @@ class MCPClient:
 
         session = self._get_session()
         request_id = self._next_id()
+        if progress_handler is not None:
+            params = dict(params or {})
+            params["_meta"] = {**params.get("_meta", {}), "progressToken": request_id}
 
         try:
             result, new_session_id = await _transport.send_request(

@@ -26,7 +26,7 @@ def _create_slow_server_app() -> web.Application:
         await ctx.info("Finished!")
         return "done"
 
-    return build_mcp_app(mcp, path="/mcp", stateless=True)
+    return build_mcp_app(mcp, path="/mcp")
 
 
 @pytest.fixture
