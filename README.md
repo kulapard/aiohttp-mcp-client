@@ -378,6 +378,8 @@ make test   # uv run pytest, with coverage
 make lint   # pre-commit hooks (ruff, codespell), mypy, ty
 ```
 
+CI runs the tests and the type checks on Python 3.11 to 3.15.
+
 Integration tests start a real MCP server with [aiohttp-mcp](https://github.com/kulapard/aiohttp-mcp), a dev dependency.
 
 Bug reports and feature requests go to [GitHub Issues](https://github.com/kulapard/aiohttp-mcp-client/issues). A pull request should pass `make lint` and `make test`, and add an entry under `[Unreleased]` in [`CHANGELOG.md`](https://github.com/kulapard/aiohttp-mcp-client/blob/master/CHANGELOG.md).
